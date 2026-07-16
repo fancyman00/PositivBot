@@ -1,0 +1,13 @@
+aiogram==3.18.0
+aioredis==2.0.1
+loguru==0.7.3
+redis
+pydantic==2.10.6
+pydantic_settings==2.8.1
+python-dotenv==1.0.1
+SQLAlchemy==2.0.38
+setuptools
+aiosqlite
+aiocache
+Pillow==11.1.0
+asyncpg

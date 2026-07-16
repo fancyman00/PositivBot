@@ -1,0 +1,36 @@
+version: "3.0"
+services:
+  bot:
+    build:
+      context: ./bot
+      dockerfile: Dockerfile.bot
+    volumes:
+      - ./data:/app/data
+      - ./storage:/app/storage
+      - ./tmp:/app/tmp
+      - ./shared:/app/shared 
+      - ./assets:/app/assets 
+    environment:
+      - PYTHONPATH=/app:/shared
+    restart: always
+
+  admin_bot:
+    build:
+      context: ./admin_bot
+      dockerfile: Dockerfile.bot
+    volumes:
+      - ./data:/app/data
+      - ./storage:/app/storage
+      - ./tmp:/app/tmp
+      - ./shared:/app/shared 
+      - ./assets:/app/assets
+    environment:
+      - PYTHONPATH=/app:/shared
+    restart: always
+
+  redis:
+    image: "redis:alpine"
+    command: redis-server --requirepass ${REDIS_PASS:-changeme}
+    ports:
+      - "6379:6379"
+      
