@@ -60,7 +60,7 @@ class ElevenLabsAPIManager:
                 logger.error(f"Ошибка отправки предупреждения: {e}")
         
         self.client = AsyncElevenLabs(
-            api_key="sk_4d4790641ec7559b191581510c1d2895ffc94b9153a5fbdf",
+            api_key=settings.VOICE.KEY,
             httpx_client=self.httpx_client
         )
 

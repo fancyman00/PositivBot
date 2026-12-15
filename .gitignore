@@ -16,3 +16,13 @@ celery.log
 
 # Local data
 tmp/
+
+# Local credentials and mutable settings
+credentials.json
+authorized_key.json
+authorized-key.json
+service-account*.json
+*service_account*.json
+*.pem
+*.key
+/data/settings.json
